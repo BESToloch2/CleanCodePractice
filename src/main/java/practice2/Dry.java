@@ -13,6 +13,7 @@ public class Dry {
     public static void main(String[] args) {
         System.out.println(addition(1, 2, 3, 4));
         System.out.println(addition(1, 2));
+        System.out.println(addition(2));
         System.out.println(addition());
     }
 }
