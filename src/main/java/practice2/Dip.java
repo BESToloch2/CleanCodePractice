@@ -11,7 +11,7 @@ interface Sendable {
 class NotificationService {
     private Sendable sender;
 
-    public NotificationService (Sendable sender){
+    public NotificationService(Sendable sender) {
         this.sender = sender;
     }
 
@@ -19,6 +19,7 @@ class NotificationService {
         sender.send(message);
     }
 }
+
 class EmailSender implements Sendable {
 
     @Override
