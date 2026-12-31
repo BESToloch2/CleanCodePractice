@@ -1,6 +1,7 @@
 package gpt;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class AnagramWithHashMap {
@@ -14,12 +15,37 @@ public class AnagramWithHashMap {
             return false;
         }
 
+        string1 = string1.toLowerCase(Locale.ROOT);
+        string2 = string2.toLowerCase(Locale.ROOT);
+
         Map<Character, Integer> charFrequency = new HashMap<>();
 
         for (int i = 0; i < string1.length(); i++) {
-           char currentCharacter = string1.charAt(i);
-           charFrequency.put()
+            char currentCharacter = string1.charAt(i);
+            charFrequency.put(currentCharacter, charFrequency.getOrDefault(currentCharacter, 0) + 1);
         }
 
+        for (int i = 0; i < string2.length(); i++) {
+            char currentCharacter = string2.charAt(i);
+            if (!charFrequency.containsKey(currentCharacter)) {
+                return false;
+            }
+
+            charFrequency.put(currentCharacter, charFrequency.get(currentCharacter) - 1);
+
+            if (charFrequency.get(currentCharacter) == 0) {
+                charFrequency.remove(currentCharacter);
+            }
+        }
+        return charFrequency.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isAnagram("listen", "silent")); //t
+        System.out.println(isAnagram("earth", "heart")); //t
+        System.out.println(isAnagram("hello", "world")); //f
+        System.out.println(isAnagram("aabb", "abab")); //t
+        System.out.println(isAnagram("aabb", "abbb")); //f
+        System.out.println(isAnagram("abc", "abcd")); //f
     }
 }
